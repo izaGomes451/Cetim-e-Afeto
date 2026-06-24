@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Cetim & Afeto</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+
+/* =========================
+   BASE PREMIUM
+========================= */
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+background:#07060a;
+color:#e9e4f0;
+font-family:'Inter', sans-serif;
+overflow-x:hidden;
+}
+
+body::before{
+content:"";
+position:fixed;
+inset:0;
+background:
+radial-gradient(circle at 20% 10%, rgba(120,80,160,0.18), transparent 40%),
+radial-gradient(circle at 80% 30%, rgba(90,60,140,0.12), transparent 45%),
+radial-gradient(circle at 50% 90%, rgba(60,40,90,0.15), transparent 50%);
+z-index:-1;
+}
+
+/* =========================
+   ENTRADA
+========================= */
+
+#entrada{
+position:fixed;
+inset:0;
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+text-align:center;
+background:rgba(5,5,8,0.97);
+z-index:999;
+}
+
+#entrada h1{
+font-family:'Playfair Display', serif;
+font-size:46px;
+font-weight:500;
+color:#efe7f6;
+}
+
+#entrada p{
+margin-top:8px;
+font-size:13px;
+letter-spacing:2px;
+color:#b9b2c2;
+}
+
+button{
+margin-top:25px;
+padding:12px 36px;
+border-radius:40px;
+border:1px solid rgba(71, 35, 107, 0.863);
+background:rgba(51, 40, 59, 0.534);
+color:#efe7f6;
+cursor:pointer;
+transition:0.3s;
+}
+
+button:hover{
+background:rgba(59, 36, 82, 0.993);
+}
+
+/* pétalas */
+.petala{
+position:absolute;
+width:10px;
+height:10px;
+background:rgba(72, 55, 88, 0.76);
+border-radius:100% 0 100% 0;
+animation:fall 10s linear infinite;
+}
+
+@keyframes fall{
+from{transform:translateY(-60px) rotate(0);}
+to{transform:translateY(110vh) rotate(360deg);}
+}
+
+.p1 { left:10%; animation-delay:0s; }
+.p2 { left:30%; animation-delay:2s; }
+.p3 { left:60%; animation-delay:4s; }
+.p4 { left:80%; animation-delay:1s; }
+
+.p5 { left:20%; animation-delay:3s; }
+.p6 { left:40%; animation-delay:5s; }
+.p7 { left:50%; animation-delay:1.5s; }
+.p8 { left:70%; animation-delay:3.5s; }
+.p9 { left:90%; animation-delay:2.5s; }
+.p10 { left:15%; animation-delay:4.5s; }
+.p11 { left:35%; animation-delay:0.5s; }
+.p12 { left:55%; animation-delay:6s; }
+
+/* =========================
+   SITE
+========================= */
+
+#site{
+display:none;
+}
+
+/* =========================
+   HERO
+========================= */
+
+.hero{
+padding:45px 20px;
+display:flex;
+flex-direction:column;
+gap:18px;
+}
+
+.hero h2{
+font-family:'Playfair Display', serif;
+font-size:36px;
+font-weight:500;
+line-height:1.2;
+}
+
+.hero h2 span{
+color:#5c016e;
+}
+
+.hero p{
+font-size:14px;
+color:#b9b2c2;
+line-height:1.6;
+}
+
+.hero img{
+width:100%;
+border-radius:18px;
+}
+
+/* =========================
+   SEÇÕES
+========================= */
+
+.section{
+padding:30px 20px;
+}
+
+.title{
+font-size:11px;
+letter-spacing:3px;
+color:#c48acf;
+margin-bottom:18px;
+}
+
+/* cards */
+.card{
+background:rgba(54, 41, 41, 0.664);
+border:1px solid rgba(200,180,220,0.12);
+border-radius:16px;
+padding:14px;
+margin-bottom:10px;
+color:#cfc7d6;
+}
+
+/* =========================
+   ARTESÃS
+========================= */
+
+.artesas-grid{
+display:flex;
+flex-direction:column;
+gap:14px;
+}
+
+.artesa{
+display:flex;
+align-items:center;
+gap:14px;
+padding:14px;
+background:rgba(255,255,255,0.03);
+border:1px solid rgba(200,180,220,0.14);
+border-radius:18px;
+backdrop-filter: blur(6px);
+}
+
+.artesa img{
+width:62px;
+height:62px;
+border-radius:50%;
+object-fit:cover;
+border:2px solid rgba(200,180,220,0.25);
+}
+
+.artesa-info b{
+font-family:'Playfair Display', serif;
+font-size:16px;
+display:block;
+}
+
+.artesa-info span{
+font-size:13px;
+color:#b9b2c2;
+display:block;
+margin-top:2px;
+}
+
+.artesa-links{
+font-size:12px;
+color:#cbb4e6;
+margin-top:4px;
+}
+
+
+body{
+margin:0;
+background:#0f0f12;
+color:white;
+font-family:Arial, sans-serif;
+padding:20px;
+}
+.carousel,
+.carousel2{
+display:flex !important;
+gap:14px;
+overflow-x:auto;
+scroll-snap-type:x mandatory;
+scrollbar-width:none;
+padding-bottom:10px;
+}
+
+.carousel::-webkit-scrollbar,
+.carousel2::-webkit-scrollbar{
+display:none;
+}
+
+/* ===== CARD TOTALMENTE FIXO ===== */
+.product,
+.product2{
+width:260px !important;
+min-width:260px !important;
+max-width:260px !important;
+
+height:340px !important;
+
+flex-shrink:0 !important;
+scroll-snap-align:start;
+
+background:rgba(255,255,255,0.02);
+border:1px solid rgba(200,180,220,0.12);
+border-radius:18px;
+overflow:hidden;
+
+display:flex;
+flex-direction:column;
+}
+
+/* IMAGEM FORÇADA IGUAL */
+.product img,
+.product2 img{
+width:100%;
+height:220px;
+object-fit:cover;
+display:block;
+}
+
+/* TEXTO */
+.product div,
+.product2 div{
+padding:12px;
+flex:1;
+display:flex;
+flex-direction:column;
+justify-content:center;
+}
+
+.product h3,
+.product2 h3{
+margin:0;
+font-size:16px;
+}
+/* =========================
+   CONTATO
+========================= */
+
+.contact{
+text-align:center;
+padding:40px 20px;
+}
+
+.contact button{
+width:100%;
+margin-top:10px;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- ENTRADA -->
+<div id="entrada">
+<div class="petala p1"></div>
+<div class="petala p2"></div>
+<div class="petala p3"></div>
+<div class="petala p4"></div>
+<div class="petala p5"></div>
+<div class="petala p6"></div>
+<div class="petala p7"></div>
+<div class="petala p8"></div>
+<div class="petala p9"></div>
+<div class="petala p10"></div>
+<div class="petala p11"></div>
+<div class="petala p12"></div>
+
+<h1>Cetim & Afeto</h1>
+<p>BUQUÊS ARTESANAIS FEITO A MÃO</p>
+
+<button onclick="enter()">Entrar</button>
+
+</div>
+
+<!-- SITE -->
+<div id="site">
+
+<!-- HERO -->
+<div class="hero">
+
+<h2>Buquês artesanais<br><span>que eternizam momentos</span></h2>
+
+<p>
+Cada peça é feita à mão com delicadeza,
+transformando flores em memórias únicas
+e inesqueciveis.
+</p>
+
+<img src="buque-vangogh">
+
+</div>
+
+<!-- COMO FUNCIONA -->
+<div class="section">
+
+<div class="title">COMO FUNCIONA</div>
+
+<div class="card">Você escolhe o buquê ideal</div>
+<div class="card">Produção artesanal personalizada</div>
+<div class="card">Montagem com cuidado e afeto</div>
+<div class="card">Entrega ou retirada</div>
+
+</div>
+
+<!-- ARTESÃS -->
+<div class="section">
+
+<div class="title">QUEM SOMOS:</div>
+
+<div class="artesas-grid">
+
+<div class="artesa">
+<img src="Izadora.jpeg">
+<div class="artesa-info">
+<b>Izadora Gomes</b>
+<span>Garça - SP</span>
+<div class="artesa-links">Instagram • WhatsApp</div>
+</div>
+</div>
+
+<div class="artesa">
+<img src="a- GI.jpeg">
+<div class="artesa-info">
+<b>Giovana Viana</b>
+<span>Bandeirantes - Parana</span>
+<div class="artesa-links">Instagram • WhatsApp</div>
+</div>
+</div>
+
+</div>
+
+</div>
+
+
+
+<!-- ===== CARROSSEL 1 ===== -->
+<div class="section">
+
+
+<div class="carousel">
+  <div class="product">
+    <img src="miranha-buque.jpeg">
+    <div><h3>Buquê Personalizado</h3>
+    <h5> Izadora</h5></div>
+  </div>
+
+  <div class="product">
+    <img src="buque-vangogh">
+    <div><h3>Buquê personalizado Van Gogh</h3>
+    <h5> Izadora</h5></div>
+  </div>
+
+  <div class="product">
+    <img src="buque-roxo">
+    <div><h3>buquê 7 rosas</h3>
+    <h5> Izadora</h5></div>
+  </div>
+</div>
+
+
+</div>
+
+<!-- ===== CARROSSEL 2 ===== -->
+<div class="section2">
+
+
+<div class="carousel2">
+  <div class="product2">
+    <img src="buque-vermelho-gi.jpeg">
+    <div><h3>Buquê 7 rosas</h3>
+   <h5> Giovana</h5></div>
+  </div>
+
+  <div class="product2">
+    <img src="buque-rosabombom-gi.jpeg">
+    <div><h3>Rosa individual e bombom</h3>
+    <h5> Giovana</h5></div>
+  </div>
+
+  <div class="product2">
+    <img src="buque-amarelo-gi.jpeg">
+    <div><h3>buquê 3 rosas</h3>
+    <h5> Giovana</h5></div>
+  </div>
+</div>
+
+
+
+
+</div>
+
+<script>
+function scrollCarousel1(direction){
+const carousel = document.querySelector('.carousel');
+carousel.scrollBy({
+left: direction * carousel.offsetWidth * 0.8,
+behavior: 'smooth'
+});
+}
+
+function scrollCarousel2(direction){
+const carousel = document.querySelector('.carousel2');
+carousel.scrollBy({
+left: direction * carousel.offsetWidth * 0.8,
+behavior: 'smooth'
+});
+}
+</script>
+
+
+
+<script>
+function scrollCarousel(direction){
+  const carousel = document.querySelector('.carousel');
+
+  carousel.scrollBy({
+    left: direction * 300,
+    behavior: 'smooth'
+  });
+}
+</script>
+
+
+
+
+
+<!-- CONTATO -->
+<div class="contact">
+
+<div class="title">CONTATO</div>
+<p>Faça sua propria encomenda aqui, escolha estilo, flor e até mesmo cor, fazemos as encomendas
+   personalizadas a partir do seu proprio gosto.</p>
+
+<a href="https://www.instagram.com/iza_moreiraxs/" target="_blank"></a>
+<button>Instagram Izadora</button>
+<a href="https://wa.me/5514998369379" target="_blank">
+<button>WhatsApp Izadora</button>
+</a>
+
+
+<a href="https://www.instagram.com/luar_de_cetim/" target="_blank"></a>
+<button>Instagram Giovana</button>
+<a href="https://wa.me/5514997709350" target="_blank">
+<button>WhatsApp Giovana</button>
+</a>
+
+
+</div>
+
+</div>
+
+
+<script>
+function enter(){
+document.getElementById("entrada").style.opacity="0";
+
+setTimeout(()=>{
+document.getElementById("entrada").style.display="none";
+document.getElementById("site").style.display="block";
+},700);
+}
+</script>
+
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
